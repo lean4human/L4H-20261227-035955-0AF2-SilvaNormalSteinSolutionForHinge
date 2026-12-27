@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the threshold the hinge is zero, but it need not be differentiable there.",
+      "clause": "threshold",
+      "conclusion": "The exact same threshold defines the centered integrand and the differential equation.",
+      "definitions": "The positive-part function is the maximum of zero and the difference from the threshold.",
+      "dependencies": "Use continuity and integrability against the Gaussian, supplied by the linear growth of the hinge.",
+      "hypotheses": "A fixed threshold can be any finite real number. There is no bounded-test assumption.",
+      "nonvacuity": "At threshold zero the hinge agrees with the positive real half-line and is nonconstant.",
+      "quantifiers": "The parameter is every real threshold and the function has a separate real argument.",
+      "scope_and_credit": "The reading matches the first line of the Stein proof in Silva's Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input zero the exterior exponential equals one; no singularity occurs in this factor.",
+      "clause": "formula",
+      "conclusion": "Multiplying the integral by the exterior exponential yields the exact solution formula.",
+      "definitions": "The exterior exponential uses the square of the input divided by two.",
+      "dependencies": "The assigned expression agrees with the integrating-factor solution of the one-dimensional Stein equation.",
+      "hypotheses": "The function in the integral is the hinge centered by its standard Gaussian expectation.",
+      "nonvacuity": "The source formula supplies an explicit value wherever the Gaussian weighted integral exists.",
+      "quantifiers": "For each threshold and input point the formula defines a real-valued solution.",
+      "scope_and_credit": "Silva credits Chen, Goldstein and Shao for the bounded normal Stein solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Including a finite endpoint does not change the integral since the endpoint has zero Lebesgue measure.",
+      "clause": "integral",
+      "conclusion": "The Lean restricted integral over the closed lower half-line gives the source improper integral.",
+      "definitions": "The integrand uses the centered positive part times the unnormalized standard Gaussian weight.",
+      "dependencies": "The centered Gaussian integral vanishes on the whole line, which justifies using either tail.",
+      "hypotheses": "Absolute integrability follows from linear growth of the positive part and Gaussian tail decay.",
+      "nonvacuity": "For threshold zero both integrals needed to center the test are finite by the Gaussian first moment.",
+      "quantifiers": "The integration variable ranges over the entire real half-line ending at the input.",
+      "scope_and_credit": "The source uses the lower-half-line representation and the upper-tail alternative in its estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a bounded input interval the integrability estimate supplies a finite central bound.",
+      "clause": "bounded",
+      "conclusion": "A finite uniform-in-input bound exists for each fixed threshold, as asserted by the source.",
+      "definitions": "Boundedness is expressed by an absolute value bound with a nonnegative real constant.",
+      "dependencies": "The nearest-tail mass and first moment estimates remove the growing exterior exponential.",
+      "hypotheses": "Only the constructed centered-hinge solution is tested for boundedness.",
+      "nonvacuity": "For large positive and negative inputs the Gaussian tail expression provides a uniform estimate.",
+      "quantifiers": "For each threshold a finite bound applies to every real input point.",
+      "scope_and_credit": "This is the bounded-solution assertion at the beginning of the Appendix A proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the threshold the centered hinge is continuous, so the first solution derivative still exists.",
+      "clause": "differentiable",
+      "conclusion": "The solution is differentiable over the real field everywhere, including the threshold.",
+      "definitions": "The solution is the exponential factor times an integral of the continuous hinge integrand.",
+      "dependencies": "Use the fundamental theorem of calculus for the continuous locally integrable integrand.",
+      "hypotheses": "Continuity at the kink suffices for differentiating the integral. The hinge derivative is not required.",
+      "nonvacuity": "The explicit derivative away from the kink also follows by ordinary differentiation of the product.",
+      "quantifiers": "Differentiability is asserted at every real point for every fixed threshold.",
+      "scope_and_credit": "The statement makes explicit the differentiability implicit in the displayed Stein equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the threshold the right-hand side is the negative Gaussian positive-part mean.",
+      "clause": "equation",
+      "conclusion": "Subtracting the product of the input and the solution from its derivative leaves the centered hinge.",
+      "definitions": "The derivative is the real derivative of the solution function with fixed threshold.",
+      "dependencies": "Differentiate the exterior exponential and the upper endpoint of the integral. The exponential factors cancel in the latter term.",
+      "hypotheses": "The Gaussian centering convention agrees with the source's standard normal.",
+      "nonvacuity": "The nonconstant hinge gives a genuine inhomogeneous differential equation.",
+      "quantifiers": "The equality applies at every input for each real threshold.",
+      "scope_and_credit": "This is exactly the subtractive Stein identity used in the proof of Lemma one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f757404346ee837126179b67a311738bb7780a5c64aede68bd2c511d007b0be2",
+  "repository": "lean4human/L4H-20261227-035955-0AF2-SilvaNormalSteinSolutionForHinge",
+  "reviewer_operation": "site-review-EoQIi7UMD90SO_p6cZkfAG3i0gVaFFvNWuaVjHdPUsA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The new target captures the bounded normal Stein solution for the unbounded positive part. The normalizing constant cancels in the integral formula because the exponent is unnormalized on both tails. Hinge continuity gives differentiability everywhere, and the derivative identity follows from the product rule. The bounded-test Stein theorem does not apply to this unbounded hinge. The proposed full Gaussian input could not be replayed locally after a disk-space error. The assigned source and target digests match.",
+  "source_digest": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "h(x)=(x-b)_+",
+      "id": "threshold",
+      "lean_fragment": "∀ b : ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(x)=e^{x^2/2}",
+      "id": "formula",
+      "lean_fragment": "Real.exp (x^2 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\int_{-\\infty}^x",
+      "id": "integral",
+      "lean_fragment": "∫ t in Iic x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "bounded solution",
+      "id": "bounded",
+      "lean_fragment": "∃ B ≥ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f'(x)",
+      "id": "differentiable",
+      "lean_fragment": "Differentiable ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f'(x)-xf(x)",
+      "id": "equation",
+      "lean_fragment": "deriv (silvaSteinSolution b) x - x * silvaSteinSolution b x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ebbc44937e0353ca3d800d9f41e206db335678b8",
+  "reading": {
+    "en": {
+      "contribution": "This formalizes the exact normal Stein solution for the unbounded hinge test, with bounded response, everywhere differentiability and the equation.",
+      "credit": "A. M. Silva gives the formula and its boundedness in the proof of Lemma 1, citing Chen, Goldstein and Shao for the normal Stein solution.",
+      "motivation": "The test is the positive part at an arbitrary real threshold. The reference law is the mean-zero variance-one Gaussian.",
+      "statement": "For \\(b\\in\\mathbb R\\) define \\(h_b(x)=(x-b)_+\\), let \\(g\\) be standard normal, and set \\(f_b(x)=e^{x^2/2}\\int_{-\\infty}^x(h_b(t)-\\mathbb E h_b(g))e^{-t^2/2}\\,dt\\). For every \\(b\\), \\(f_b\\) is bounded on \\(\\mathbb R\\), differentiable everywhere, and satisfies \\(f_b'(x)-xf_b(x)=h_b(x)-\\mathbb E h_b(g)\\) for each real \\(x\\).",
+      "title": "Bounded normal Stein solution for positive-part tests"
+    },
+    "zh": {
+      "contribution": "本命题形式化正部测试的正态 Stein 解，包含解的有界性、处处可微性和方程。",
+      "credit": "A. M. Silva 在引理 1 的证明中给出解的公式及有界性，并注明正态 Stein 解来自 Chen、Goldstein 和 Shao。",
+      "motivation": "测试函数是任意实阈值处的正部函数，参考分布为均值零、方差一的高斯分布。",
+      "statement": "对 \\(b\\in\\mathbb R\\)，令 \\(h_b(x)=(x-b)_+\\)，令 \\(g\\) 服从标准正态分布，并设 \\(f_b(x)=e^{x^2/2}\\int_{-\\infty}^x(h_b(t)-\\mathbb E h_b(g))e^{-t^2/2}\\,dt\\)。对每个 \\(b\\)，\\(f_b\\) 在 \\(\\mathbb R\\) 上有界且处处可微，并对所有实数 \\(x\\) 满足 \\(f_b'(x)-xf_b(x)=h_b(x)-\\mathbb E h_b(g)\\)。",
+      "title": "正部测试函数的有界正态 Stein 解"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-035955-0AF2-SilvaNormalSteinSolutionForHinge",
+  "review_scope": {
+    "boundary_cases": "Threshold zero and evaluation at the kink are included. The hinge is continuous at the kink, so the integral defining the solution has a derivative there.",
+    "correspondence": {
+      "conclusion": "This formalizes the exact normal Stein solution for the unbounded hinge test, with bounded response, everywhere differentiability and the equation.",
+      "correspondence": "Every displayed conclusion is a separate conjunct. The clause map identifies each binding and mathematical conclusion.",
+      "definitions": "The named Lean definitions give the mathematical functions in the bilingual statement.",
+      "hypotheses": "The target uses the domains and hypotheses of the cited paragraph.",
+      "reviewer": "site-review-EoQIi7UMD90SO_p6cZkfAG3i0gVaFFvNWuaVjHdPUsA",
+      "scope": "The test is the positive part at an arbitrary real threshold. The reference law is the mean-zero variance-one Gaussian.",
+      "source_statement": "The test is the positive part at an arbitrary real threshold. The reference law is the mean-zero variance-one Gaussian."
+    },
+    "dependencies": "Lean and Mathlib provide the real order, finite sums, integral or finite envelope definitions. No private proof is needed to understand the target.",
+    "domains": "The test is the positive part at an arbitrary real threshold. The reference law is the mean-zero variance-one Gaussian.",
+    "nonvacuity": "Any real threshold is admissible. For instance threshold zero has a finite Gaussian hinge expectation by the finite Gaussian first moment.",
+    "preparer": "site-publication-ebbc44937e0353ca3d800d9f41e206db335678b8",
+    "reviewer": "site-review-EoQIi7UMD90SO_p6cZkfAG3i0gVaFFvNWuaVjHdPUsA",
+    "source_sha256": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa",
+    "target_digest": "0b8f004530275c6d17adfbceebd2f9ddeea455366ab5791241f82e64e278d2ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. M. Silva"
+    ],
+    "locator": "Appendix A, p. 10, Lemma 1 proof, normal Stein solution",
+    "path": "README.md",
+    "prior_credit": "A. M. Silva gives the formula and its boundedness in the proof of Lemma 1, citing Chen, Goldstein and Shao for the normal Stein solution.",
+    "revision": "ebbc44937e0353ca3d800d9f41e206db335678b8",
+    "sha256": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa"
+  },
+  "source_digest": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa",
+  "sources": {
+    "README.md": {
+      "sha256": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory ProbabilityTheory Set\n\ndef silvaSteinHinge (b x : ℝ) : ℝ := max (x - b) 0\n\nnoncomputable def silvaSteinHingeMean (b : ℝ) : ℝ :=\n  ∫ t, silvaSteinHinge b t ∂gaussianReal 0 1\n\nnoncomputable def silvaSteinSolution (b x : ℝ) : ℝ :=\n  Real.exp (x^2 / 2) *\n    ∫ t in Iic x, (silvaSteinHinge b t - silvaSteinHingeMean b) * Real.exp (-t^2 / 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ b : ℝ,\n    (∃ B ≥ 0, ∀ x : ℝ, |silvaSteinSolution b x| ≤ B) ∧\n    Differentiable ℝ (silvaSteinSolution b) ∧\n    ∀ x : ℝ, deriv (silvaSteinSolution b) x - x * silvaSteinSolution b x =\n      silvaSteinHinge b x - silvaSteinHingeMean b\n",
+    "state": "preparing",
+    "target_digest": "0b8f004530275c6d17adfbceebd2f9ddeea455366ab5791241f82e64e278d2ea"
+  },
+  "target_id": "proposition"
+}

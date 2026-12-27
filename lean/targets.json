@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "0b8f004530275c6d17adfbceebd2f9ddeea455366ab5791241f82e64e278d2ea",
-      "source": {
-        "revision": "ebbc44937e0353ca3d800d9f41e206db335678b8",
-        "path": "README.md",
-        "sha256": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa",
-        "authors": [
-          "A. M. Silva"
-        ],
-        "locator": "Appendix A, p. 10, Lemma 1 proof, normal Stein solution",
-        "prior_credit": "A. M. Silva gives the formula and its boundedness in the proof of Lemma 1, citing Chen, Goldstein and Shao for the normal Stein solution."
-      },
       "reading": {
         "en": {
           "statement": "For \\(b\\in\\mathbb R\\) define \\(h_b(x)=(x-b)_+\\), let \\(g\\) be standard normal, and set \\(f_b(x)=e^{x^2/2}\\int_{-\\infty}^x(h_b(t)-\\mathbb E h_b(g))e^{-t^2/2}\\,dt\\). For every \\(b\\), \\(f_b\\) is bounded on \\(\\mathbb R\\), differentiable everywhere, and satisfies \\(f_b'(x)-xf_b(x)=h_b(x)-\\mathbb E h_b(g)\\) for each real \\(x\\).",
@@ -35,7 +23,43 @@
           "title": "正部测试函数的有界正态 Stein 解",
           "value": "本命题形式化正部测试的正态 Stein 解，包含解的有界性、处处可微性和方程。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Threshold zero and evaluation at the kink are included. The hinge is continuous at the kink, so the integral defining the solution has a derivative there.",
+        "correspondence": {
+          "conclusion": "This formalizes the exact normal Stein solution for the unbounded hinge test, with bounded response, everywhere differentiability and the equation.",
+          "correspondence": "Every displayed conclusion is a separate conjunct. The clause map identifies each binding and mathematical conclusion.",
+          "definitions": "The named Lean definitions give the mathematical functions in the bilingual statement.",
+          "hypotheses": "The target uses the domains and hypotheses of the cited paragraph.",
+          "reviewer": "site-review-EoQIi7UMD90SO_p6cZkfAG3i0gVaFFvNWuaVjHdPUsA",
+          "scope": "The test is the positive part at an arbitrary real threshold. The reference law is the mean-zero variance-one Gaussian.",
+          "source_statement": "The test is the positive part at an arbitrary real threshold. The reference law is the mean-zero variance-one Gaussian."
+        },
+        "dependencies": "Lean and Mathlib provide the real order, finite sums, integral or finite envelope definitions. No private proof is needed to understand the target.",
+        "domains": "The test is the positive part at an arbitrary real threshold. The reference law is the mean-zero variance-one Gaussian.",
+        "evidence": {
+          "audit_sha256": "0b682845d52a96a73c1999781fe964ed41fc1644fc2ed9517a0b6db2bae235f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f757404346ee837126179b67a311738bb7780a5c64aede68bd2c511d007b0be2"
+        },
+        "nonvacuity": "Any real threshold is admissible. For instance threshold zero has a finite Gaussian hinge expectation by the finite Gaussian first moment.",
+        "preparer": "site-publication-ebbc44937e0353ca3d800d9f41e206db335678b8",
+        "reviewer": "site-review-EoQIi7UMD90SO_p6cZkfAG3i0gVaFFvNWuaVjHdPUsA",
+        "source_sha256": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa",
+        "target_digest": "0b8f004530275c6d17adfbceebd2f9ddeea455366ab5791241f82e64e278d2ea"
+      },
+      "source": {
+        "authors": [
+          "A. M. Silva"
+        ],
+        "locator": "Appendix A, p. 10, Lemma 1 proof, normal Stein solution",
+        "path": "README.md",
+        "prior_credit": "A. M. Silva gives the formula and its boundedness in the proof of Lemma 1, citing Chen, Goldstein and Shao for the normal Stein solution.",
+        "revision": "ebbc44937e0353ca3d800d9f41e206db335678b8",
+        "sha256": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa"
+      },
+      "state": "ready",
+      "target_digest": "0b8f004530275c6d17adfbceebd2f9ddeea455366ab5791241f82e64e278d2ea"
     }
   }
 }
