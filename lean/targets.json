@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-035955-0AF2-SilvaNormalSteinSolutionForHinge",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "0b8f004530275c6d17adfbceebd2f9ddeea455366ab5791241f82e64e278d2ea",
+      "source": {
+        "revision": "ebbc44937e0353ca3d800d9f41e206db335678b8",
+        "path": "README.md",
+        "sha256": "b9ec4adf9b29c39ceb03f710ddb1bf6be4d1bfd98e3fb3ec5b4e665272cbb6fa",
+        "authors": [
+          "A. M. Silva"
+        ],
+        "locator": "Appendix A, p. 10, Lemma 1 proof, normal Stein solution",
+        "prior_credit": "A. M. Silva gives the formula and its boundedness in the proof of Lemma 1, citing Chen, Goldstein and Shao for the normal Stein solution."
+      },
+      "reading": {
+        "en": {
+          "statement": "For \\(b\\in\\mathbb R\\) define \\(h_b(x)=(x-b)_+\\), let \\(g\\) be standard normal, and set \\(f_b(x)=e^{x^2/2}\\int_{-\\infty}^x(h_b(t)-\\mathbb E h_b(g))e^{-t^2/2}\\,dt\\). For every \\(b\\), \\(f_b\\) is bounded on \\(\\mathbb R\\), differentiable everywhere, and satisfies \\(f_b'(x)-xf_b(x)=h_b(x)-\\mathbb E h_b(g)\\) for each real \\(x\\).",
+          "title": "Bounded normal Stein solution for positive-part tests",
+          "value": "This formalizes the exact normal Stein solution for the unbounded hinge test, with bounded response, everywhere differentiability and the equation."
+        },
+        "zh": {
+          "statement": "对 \\(b\\in\\mathbb R\\)，令 \\(h_b(x)=(x-b)_+\\)，令 \\(g\\) 服从标准正态分布，并设 \\(f_b(x)=e^{x^2/2}\\int_{-\\infty}^x(h_b(t)-\\mathbb E h_b(g))e^{-t^2/2}\\,dt\\)。对每个 \\(b\\)，\\(f_b\\) 在 \\(\\mathbb R\\) 上有界且处处可微，并对所有实数 \\(x\\) 满足 \\(f_b'(x)-xf_b(x)=h_b(x)-\\mathbb E h_b(g)\\)。",
+          "title": "正部测试函数的有界正态 Stein 解",
+          "value": "本命题形式化正部测试的正态 Stein 解，包含解的有界性、处处可微性和方程。"
+        }
+      }
+    }
+  }
 }
